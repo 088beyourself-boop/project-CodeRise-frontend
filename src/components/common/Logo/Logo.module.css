@@ -1,0 +1,22 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+}
+
+.text {
+  font-family: var(--font-sora), var(--font-inter), sans-serif;
+  font-size: 26.667px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.267px;
+  white-space: nowrap;
+}

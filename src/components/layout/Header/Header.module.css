@@ -1,0 +1,29 @@
+.header {
+  min-height: 72px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.container {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  font-size: var(--font-size-text-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .navigation {
+    gap: 32px;
+  }
+}

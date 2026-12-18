@@ -1,0 +1,23 @@
+.section {
+  padding-block: var(--section-padding-large);
+  background: var(--color-surface);
+}
+
+.content {
+  display: flex;
+  max-width: 768px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  font-size: var(--font-size-heading-1);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  color: var(--color-neutral-dark);
+  font-size: var(--font-size-text-medium);
+}

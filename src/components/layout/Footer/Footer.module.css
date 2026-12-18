@@ -1,0 +1,27 @@
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-electric-violet-lighter);
+}
+
+.container {
+  display: flex;
+  min-height: 160px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.copy {
+  color: var(--color-muted);
+  font-size: var(--font-size-text-small);
+}
+
+@media (min-width: 768px) {
+  .container {
+    min-height: 192px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
