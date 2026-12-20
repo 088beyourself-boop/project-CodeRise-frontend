@@ -4,11 +4,13 @@ import { Container } from '@/components/common/Container/Container';
 import { PageTitle } from '@/components/common/PageTitle/PageTitle';
 import styles from './AuthorsPage.module.css';
 
-export const metadata: Metadata = {
-  title: 'Каталог авторів',
-  description:
-    'Знайомтеся з авторами «Щоденців» і читайте їхні історії про корисні звички та особистий досвід.',
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: 'Каталог авторів',
+    description:
+      'Знайомтеся з авторами «Щоденців» і читайте їхні історії про корисні звички та особистий досвід.',
+  };
+}
 
 export default function AuthorsPage() {
   return (
