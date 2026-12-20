@@ -8,6 +8,49 @@
   list-style: none;
 }
 
+.loadMore {
+  display: block;
+  margin: 24px auto 0;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.loadMore:hover:not(:disabled) {
+  background-color: var(--color-electric-violet-darker);
+}
+
+.loadMore:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loadMore[aria-busy='true']::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 @media (min-width: 768px) {
   .list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
