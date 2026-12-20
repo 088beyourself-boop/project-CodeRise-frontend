@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Author } from '@/types';
+import styles from './AuthorCard.module.css';
 
 type AuthorCardProps = {
   author: Author;
@@ -10,15 +11,26 @@ export function AuthorCard({ author }: AuthorCardProps) {
   const { _id, name, avatarUrl, articlesAmount } = author;
 
   return (
-    <article>
+    <article className={styles.card}>
       {avatarUrl ? (
-        <Image src={avatarUrl} alt="" width={178} height={178} />
+        <Image
+          className={styles.avatar}
+          src={avatarUrl}
+          alt=""
+          width={178}
+          height={178}
+        />
       ) : (
-        <span aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
+        <span className={styles.avatar} aria-hidden="true">
+          {name.charAt(0).toUpperCase()}
+        </span>
       )}
-      <h2>{name}</h2>
-      <p>Кількість статей: {articlesAmount}</p>
+      <h2 className={styles.name} title={name}>
+        {name}
+      </h2>
+      <p className={styles.count}>Кількість статей: {articlesAmount}</p>
       <Link
+        className={styles.link}
         href={`/authors/${_id}`}
         aria-label={`Переглянути профіль: ${name}`}
       >
