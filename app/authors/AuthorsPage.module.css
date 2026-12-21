@@ -1,0 +1,14 @@
+.catalog {
+  padding-block: var(--section-padding-small) 64px;
+  background-color: var(--color-surface);
+}
+
+.title {
+  padding-bottom: 24px;
+}
+
+@media (min-width: 1440px) {
+  .catalog {
+    padding-bottom: 72px;
+  }
+}
