@@ -1,4 +1,5 @@
 import { Container } from '../Container/Container';
+import { PageTitle } from '../PageTitle/PageTitle';
 import styles from './PagePlaceholder.module.css';
 
 type PagePlaceholderProps = Readonly<{
@@ -11,7 +12,7 @@ export function PagePlaceholder({ title, description }: PagePlaceholderProps) {
     <section className={styles.section}>
       <Container>
         <div className={styles.content}>
-          <h1 className={styles.title}>{title}</h1>
+          <PageTitle>{title}</PageTitle>
           <p className={styles.description}>{description}</p>
         </div>
       </Container>

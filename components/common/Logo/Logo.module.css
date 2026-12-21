@@ -1,15 +1,21 @@
 .logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--logo-gap, 4px);
+  justify-content: center;
+  height: 36px;
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: var(--radius-small);
   flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .icon {
-  display: grid;
-  width: var(--logo-icon-size, 24px);
-  height: var(--logo-icon-size, 24px);
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-items: center;
 }
 
 .text {
@@ -19,4 +25,14 @@
   line-height: 1.3;
   letter-spacing: var(--logo-letter-spacing, -0.01em);
   white-space: nowrap;
+}
+
+.logo:hover,
+.logo:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--color-neutral-darkest);
+}
+
+.logo:active {
+  background-color: var(--color-neutral-lighter);
+  box-shadow: inset 0 0 0 1px var(--color-neutral-darkest);
 }
