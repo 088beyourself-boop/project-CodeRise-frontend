@@ -81,7 +81,7 @@ function UserBar({ user, isLoggingOut, onLogout }: UserBarProps) {
 }
 
 export function Header() {
-  const [isMenuOpen, setMenuOpen] = useState(false);
+    const [isMenuOpen, setMenuOpen] = useState(false);
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -98,6 +98,9 @@ export function Header() {
       setMenuOpen(false);
       queryClient.clear();
       router.push('/auth/login');
+    },
+    onError: () => {
+      // TODO: toast.error(getErrorMessage(error))
     },
   });
 
