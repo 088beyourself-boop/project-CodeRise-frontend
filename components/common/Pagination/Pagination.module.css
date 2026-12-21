@@ -1,0 +1,21 @@
+.button {
+  display: block;
+  margin: 24px auto 0;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--color-electric-violet-darker);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
