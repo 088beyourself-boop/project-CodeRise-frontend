@@ -6,6 +6,8 @@ import styles from './Header.module.css';
 const navigation = [
   { href: '/articles', label: 'Статті' },
   { href: '/authors', label: 'Щоденці' },
+  { href: '/auth/login', label: 'Вхід' },
+  { href: '/auth/register', label: 'Реєстрація' },
 ] as const;
 
 export function Header() {

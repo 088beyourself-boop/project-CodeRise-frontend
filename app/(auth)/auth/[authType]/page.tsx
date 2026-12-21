@@ -1,6 +1,8 @@
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-
-import { PagePlaceholder } from '@/components/common/PagePlaceholder/PagePlaceholder';
+import { LoginForm } from '@/components/auth/LoginForm/LoginForm';
+import { RegistrationForm } from '@/components/auth/RegistrationForm/RegistrationForm';
 
 const authPages = {
   login: {
@@ -14,9 +16,7 @@ const authPages = {
   },
 } as const;
 
-export function generateStaticParams() {
-  return Object.keys(authPages).map((authType) => ({ authType }));
-}
+type AuthType = keyof typeof authPages;
 
 type AuthPageProps = {
   params: Promise<{
@@ -24,14 +24,43 @@ type AuthPageProps = {
   }>;
 };
 
-export default async function AuthPage({ params }: AuthPageProps) {
+export function generateStaticParams() {
+  return (Object.keys(authPages) as AuthType[]).map((authType) => ({
+    authType,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: AuthPageProps): Promise<Metadata> {
+  const { authType } = await params;
+
+  if (!(authType in authPages)) {
+    return {};
+  }
+
+  const page = authPages[authType as AuthType];
+
+  return {
+    title: page.title,
+    description: page.description,
+  };
+}
+
+async function AuthContent({ params }: AuthPageProps) {
   const { authType } = await params;
 
   if (!(authType in authPages)) {
     notFound();
   }
 
-  const page = authPages[authType as keyof typeof authPages];
+  return authType === 'register' ? <RegistrationForm /> : <LoginForm />;
+}
 
-  return <PagePlaceholder title={page.title} description={page.description} />;
+export default function AuthPage({ params }: AuthPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <AuthContent params={params} />
+    </Suspense>
+  );
 }
