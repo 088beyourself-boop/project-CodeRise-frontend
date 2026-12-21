@@ -10,6 +10,7 @@ import { Logo } from '@/components/common/Logo/Logo';
 import { getMe, logoutRequest } from '@/lib/api/clientApi';
 import type { User } from '@/types';
 import styles from './Header.module.css';
+import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
 
 const navigation = [
   { href: '/', label: 'Головна' },
@@ -80,7 +81,8 @@ function UserBar({ user, isLoggingOut, onLogout }: UserBarProps) {
 }
 
 export function Header() {
-  const [isMenuOpen, setMenuOpen] = useState(false);
+    const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
   const { data: user } = useQuery({
@@ -92,6 +94,7 @@ export function Header() {
   const { mutate: logout, isPending: isLoggingOut } = useMutation({
     mutationFn: logoutRequest,
     onSuccess: () => {
+      setIsLogoutOpen(false);
       setMenuOpen(false);
       queryClient.clear();
       router.push('/auth/login');
@@ -102,9 +105,7 @@ export function Header() {
   });
 
   const closeMenu = () => setMenuOpen(false);
-
-  // TODO: відкривати ConfirmModal, а logout() викликати в його onConfirm
-  const handleLogout = () => logout();
+  const handleLogout = () => setIsLogoutOpen(true);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : '';
@@ -265,6 +266,17 @@ export function Header() {
           )}
         </div>
       </Container>
+      {isLogoutOpen && (
+        <ConfirmModal
+          title="Ви точно хочете вийти?"
+          text="Ми будемо сумувати за вами!"
+          confirmButtonText="Вийти"
+          cancelButtonText="Відмінити"
+          isLoading={isLoggingOut}
+          onConfirm={() => logout()}
+          onCancel={() => setIsLogoutOpen(false)}
+        />
+      )}
     </header>
   );
 }
