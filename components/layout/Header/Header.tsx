@@ -16,8 +16,6 @@ const navigation = [
   { href: '/', label: 'Головна' },
   { href: '/articles', label: 'Статті' },
   { href: '/authors', label: 'Щоденці' },
-  { href: '/auth/login', label: 'Вхід' },
-  { href: '/auth/register', label: 'Реєстрація' },
 ] as const;
 
 function LogoutIcon() {
@@ -83,7 +81,7 @@ function UserBar({ user, isLoggingOut, onLogout }: UserBarProps) {
 }
 
 export function Header() {
-    const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
