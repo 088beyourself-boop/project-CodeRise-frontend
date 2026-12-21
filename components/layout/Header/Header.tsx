@@ -16,6 +16,8 @@ const navigation = [
   { href: '/', label: 'Головна' },
   { href: '/articles', label: 'Статті' },
   { href: '/authors', label: 'Щоденці' },
+  { href: '/auth/login', label: 'Вхід' },
+  { href: '/auth/register', label: 'Реєстрація' },
 ] as const;
 
 function LogoutIcon() {
