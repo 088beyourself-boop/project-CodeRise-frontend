@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "placehold.co",
       },
-      // хост реальних зображень(напр., res.cloudinary.com)
+      new URL('https://ftp.goit.study/img/harmoniq/users/*'),
     ],
   },
 };
