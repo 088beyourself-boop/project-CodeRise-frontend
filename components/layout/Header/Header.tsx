@@ -16,8 +16,6 @@ const navigation = [
   { href: '/', label: 'Головна' },
   { href: '/articles', label: 'Статті' },
   { href: '/authors', label: 'Щоденці' },
-  { href: '/auth/login', label: 'Вхід' },
-  { href: '/auth/register', label: 'Реєстрація' },
 ] as const;
 
 function LogoutIcon() {
@@ -40,8 +38,14 @@ function LogoutIcon() {
 }
 
 function Avatar({ user }: { user: User }) {
-  if (!user.avatarUrl) {
-    return <span className={styles.avatar} aria-hidden="true" />;
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
+
+  if (!user.avatarUrl || user.avatarUrl === failedAvatarUrl) {
+    return (
+      <span className={styles.avatar} aria-hidden="true">
+        {(user.name || 'user').charAt(0).toUpperCase()}
+      </span>
+    );
   }
 
   return (
@@ -51,6 +55,7 @@ function Avatar({ user }: { user: User }) {
       width={32}
       height={32}
       className={styles.avatar}
+      onError={() => setFailedAvatarUrl(user.avatarUrl ?? null)}
     />
   );
 }
@@ -66,7 +71,9 @@ function UserBar({ user, isLoggingOut, onLogout }: UserBarProps) {
     <div className={styles.userBar}>
       <div className={styles.user}>
         <Avatar user={user} />
-        <span className={styles.userName}>{user.name || 'user'}</span>
+        <span className={styles.userName} title={user.name}>
+          {user.name || 'user'}
+        </span>
       </div>
 
       <button
@@ -83,7 +90,7 @@ function UserBar({ user, isLoggingOut, onLogout }: UserBarProps) {
 }
 
 export function Header() {
-    const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -93,21 +100,27 @@ export function Header() {
     retry: false,
   });
 
-  const { mutate: logout, isPending: isLoggingOut } = useMutation({
+  const {
+    mutate: logout,
+    isPending: isLoggingOut,
+    isError: isLogoutError,
+    reset: resetLogout,
+  } = useMutation({
     mutationFn: logoutRequest,
     onSuccess: () => {
       setIsLogoutOpen(false);
       setMenuOpen(false);
       queryClient.clear();
+      queryClient.setQueryData(['me'], null);
       router.push('/auth/login');
-    },
-    onError: () => {
-      // TODO: toast.error(getErrorMessage(error))
     },
   });
 
   const closeMenu = () => setMenuOpen(false);
-  const handleLogout = () => setIsLogoutOpen(true);
+  const handleLogout = () => {
+    resetLogout();
+    setIsLogoutOpen(true);
+  };
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : '';
@@ -190,7 +203,7 @@ export function Header() {
           className={`${styles.mobileMenu} ${isMenuOpen ? styles.mobileMenuOpen : ''}`}
         >
           <div className={styles.mobileMenuTop}>
-            <Logo />
+            <Logo onClick={closeMenu} />
             <button
               type="button"
               className={styles.burgerBtn}
@@ -274,6 +287,9 @@ export function Header() {
           text="Ми будемо сумувати за вами!"
           confirmButtonText="Вийти"
           cancelButtonText="Відмінити"
+          errorText={
+            isLogoutError ? 'Не вдалося вийти. Спробуйте ще раз' : undefined
+          }
           isLoading={isLoggingOut}
           onConfirm={() => logout()}
           onCancel={() => setIsLogoutOpen(false)}

@@ -140,6 +140,7 @@
 
 .userBar {
   display: flex;
+  min-width: 0;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -147,25 +148,35 @@
 
 .user {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 8px;
 }
 
 .avatar {
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--color-neutral-lighter);
+  background-color: var(--color-electric-violet-lighter);
+  color: var(--color-electric-violet-darker);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .userName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--font-size-text-small);
 }
 
 .logoutBtn {
   position: relative;
+  flex-shrink: 0;
   margin: -2px -2px -2px 7px;
   padding: 2px;
   border: 0;
@@ -270,5 +281,9 @@
 
   .mobileMenu {
     display: none;
+  }
+
+  .userName {
+    max-width: 160px;
   }
 }
