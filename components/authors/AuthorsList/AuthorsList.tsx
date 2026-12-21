@@ -2,6 +2,8 @@
 
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { AuthorCard } from '@/components/common/AuthorCard/AuthorCard';
+import { Pagination } from '@/components/common/Pagination/Pagination';
+import { Spinner } from '@/components/common/Spinner/Spinner';
 import { getAuthors } from '@/lib/api/authors';
 import { useAuthorsPageSize } from './useAuthorsPageSize';
 import styles from './AuthorsList.module.css';
@@ -13,7 +15,6 @@ export function AuthorsList() {
     fetchNextPage,
     hasNextPage,
     isFetching,
-    isFetchingNextPage,
     isFetchNextPageError,
     isPending,
     isError,
@@ -33,6 +34,7 @@ export function AuthorsList() {
   if (isPending && !isPaused) {
     return (
       <p className={styles.loading} role="status">
+        <Spinner />
         Завантажуємо авторів…
       </p>
     );
@@ -55,8 +57,6 @@ export function AuthorsList() {
 
     return fetchNextPage({ cancelRefetch: false });
   }
-
-  const buttonLabel = isError ? 'Спробувати ще раз' : 'Показати ще';
 
   return (
     <>
@@ -82,15 +82,11 @@ export function AuthorsList() {
         </p>
       )}
       {!isPaused && (hasNextPage || isError) && (
-        <button
-          className={styles.button}
-          type="button"
-          disabled={isFetching}
-          aria-busy={isFetchingNextPage}
-          onClick={handleLoadMore}
-        >
-          {isFetchingNextPage ? 'Завантаження…' : buttonLabel}
-        </button>
+        <Pagination
+          onLoadMore={handleLoadMore}
+          isLoading={isFetching}
+          isError={isError}
+        />
       )}
     </>
   );
