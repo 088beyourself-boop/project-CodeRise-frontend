@@ -7,9 +7,12 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AxiosApiError, RegisterRequest } from '@/types/api';
 import { register } from '@/lib/api/auth';
+import { useQueryClient } from '@tanstack/react-query';
 
 export function RegistrationForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
+
   const [error, setError] = useState('');
 
   const handleSubmit = async (formData: FormData) => {
@@ -18,6 +21,7 @@ export function RegistrationForm() {
       const res = await register(formValues);
 
       if (res) {
+        await queryClient.invalidateQueries({ queryKey: ['me'] });
         router.push('/profile');
       } else {
         setError('Invalid email or password');
