@@ -7,7 +7,13 @@ export async function POST() {
   const serverApi = await createServerApi();
 
   try {
-    await serverApi.post('/auth/logout');
+    const res = await serverApi.post('/auth/refresh');
+    const SetCookie = res.headers['set-cookie'] ?? [];
+    const newCookie = SetCookie.map((c) => c.split(';')[0]).join('; ');
+
+    await serverApi.post('/auth/logout', undefined, {
+      headers: { Cookie: newCookie },
+    });
   } catch (error) {
     const status = isAxiosError(error) ? error.response?.status : undefined;
 

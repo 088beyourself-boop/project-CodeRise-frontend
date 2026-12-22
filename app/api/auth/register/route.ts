@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
           (error as AxiosApiError).message,
       },
       {
-        status: (error as AxiosApiError).status,
+        status: (error as AxiosApiError).status ?? 502,
       },
     );
   }
