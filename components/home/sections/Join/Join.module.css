@@ -1,0 +1,134 @@
+.section {
+  padding-block: 32px;
+}
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 434px;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--color-white);
+  background: #241927;
+}
+
+.image,
+.overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay {
+  background: rgb(0 0 0 / 55%);
+}
+
+.content {
+  width: 100%;
+  padding: 48px 16px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  padding: 12px;
+  border-radius: var(--radius-small);
+  color: var(--color-white);
+  background: var(--color-electric-violet);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  transition: background-color 160ms ease;
+}
+
+.button:hover {
+  background: var(--color-electric-violet-darker);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .banner {
+    min-height: 346px;
+  }
+
+  .content {
+    max-width: 600px;
+    padding: 48px 16px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .banner {
+    min-height: 436px;
+  }
+
+  .content {
+    max-width: 864px;
+    padding: 64px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .description {
+    font-size: 20px;
+  }
+
+  .button {
+    font-size: 18px;
+  }
+
+  .overlay {
+    background:
+      linear-gradient(rgb(0 0 0 / 39%), rgb(0 0 0 / 39%)),
+      linear-gradient(
+        90deg,
+        rgb(28 13 43 / 75%) 0%,
+        rgb(28 13 43 / 35%) 55%,
+        rgb(28 13 43 / 5%) 100%
+      );
+  }
+}
