@@ -7,17 +7,15 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Container } from '@/components/common/Container/Container';
 import { Logo } from '@/components/common/Logo/Logo';
-import { getMe, logoutRequest } from '@/lib/api/clientApi';
 import type { User } from '@/types';
 import styles from './Header.module.css';
 import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
+import { getMe, logoutRequest } from '@/lib/api/auth';
 
 const navigation = [
   { href: '/', label: 'Головна' },
   { href: '/articles', label: 'Статті' },
   { href: '/authors', label: 'Щоденці' },
-  { href: '/auth/login', label: 'Вхід' },
-  { href: '/auth/register', label: 'Реєстрація' },
 ] as const;
 
 function LogoutIcon() {
