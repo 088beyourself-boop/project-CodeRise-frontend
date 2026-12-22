@@ -150,6 +150,14 @@
   background-color: var(--color-electric-violet-darker);
 }
 
+.status {
+  display: flex;
+  min-height: 200px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
 @media (max-width: 374px) {
   .cardContent {
     padding: 16px;

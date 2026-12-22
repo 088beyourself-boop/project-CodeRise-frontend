@@ -56,6 +56,14 @@
   outline-offset: 3px;
 }
 
+.status {
+  display: flex;
+  min-height: 200px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
 /* Tablet */
 @media (min-width: 768px) {
   .list {
