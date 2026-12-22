@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import styles from './ConfirmModal.module.css';
 
 type ConfirmModalProps = {
@@ -8,6 +8,7 @@ type ConfirmModalProps = {
   text?: string;
   confirmButtonText: string;
   cancelButtonText: string;
+  errorText?: string;
   isLoading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -18,13 +19,43 @@ export default function ConfirmModal({
   text,
   confirmButtonText,
   cancelButtonText,
+  errorText,
   isLoading = false,
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isLoading) onCancel();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (!isLoading) onCancel();
+        return;
+      }
+
+      if (e.key !== 'Tab') return;
+
+      const buttons = Array.from(
+        dialogRef.current?.querySelectorAll<HTMLButtonElement>(
+          'button:not(:disabled)',
+        ) ?? [],
+      );
+      const current = buttons.findIndex((b) => b === document.activeElement);
+      const isLeaving = e.shiftKey
+        ? current <= 0
+        : current === -1 || current === buttons.length - 1;
+
+      if (isLeaving) {
+        e.preventDefault();
+        buttons.at(e.shiftKey ? -1 : 0)?.focus();
+      }
     };
 
     document.addEventListener('keydown', handleKeyDown);
@@ -32,13 +63,19 @@ export default function ConfirmModal({
   }, [isLoading, onCancel]);
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className={styles.backdrop}
+      aria-label={title}
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!isLoading) onCancel();
+      }}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !isLoading) onCancel();
       }}
     >
-      <div className={styles.modal} role="dialog" aria-modal="true">
+      <div className={styles.modal}>
         <button
           type="button"
           className={styles.closeBtn}
@@ -65,6 +102,12 @@ export default function ConfirmModal({
         <h2 className={styles.title}>{title}</h2>
         {text && <p className={styles.text}>{text}</p>}
 
+        {errorText && (
+          <p className={styles.error} role="alert">
+            {errorText}
+          </p>
+        )}
+
         <div className={styles.actions}>
           <button
             type="button"
@@ -88,6 +131,6 @@ export default function ConfirmModal({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
