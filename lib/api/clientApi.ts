@@ -1,10 +1,8 @@
 import axios from 'axios';
 import type { User } from '@/types';
-import { getBackendApiUrl } from './backendUrl';
 
 export const clientApi = axios.create({
-  baseURL: getBackendApiUrl(),
-  withCredentials: true,
+  baseURL: '/api',
   headers: {
     'Content-Type': 'application/json',
   },
