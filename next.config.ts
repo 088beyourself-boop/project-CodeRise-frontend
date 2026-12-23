@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       new URL('https://ftp.goit.study/img/harmoniq/users/*'),
       new URL('https://ftp.goit.study/img/habits/**'),
       new URL('https://res.cloudinary.com/**'),
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
     ],
   },
 };
