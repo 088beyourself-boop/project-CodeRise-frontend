@@ -18,22 +18,13 @@ export type RegisterRequest = {
   password: string;
 };
 
-export type ArticleId = string;
-
-export type User = {
-  _id: string;
-  name: string;
-  email: string;
-  avatarUrl?: string;
-  articlesAmount?: number;
-  savedArticles?: ArticleId[];
-  createdAt: string;
-  updatedAt: string;
-};
-
 export type AxiosApiError = AxiosError<{ error: string }>;
 
 export type LoginRequest = {
   email: string;
   password: string;
+};
+
+export type CheckSessionRequest = {
+  success: boolean;
 };

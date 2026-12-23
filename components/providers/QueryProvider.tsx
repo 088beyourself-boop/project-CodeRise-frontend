@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
+import { setAuthQueryClient } from '@/lib/api/queryClientRegistry';
 
 type QueryProviderProps = Readonly<{
   children: ReactNode;
@@ -9,15 +10,18 @@ type QueryProviderProps = Readonly<{
 
 export function QueryProvider({ children }: QueryProviderProps) {
   const [queryClient] = useState(
-    () =>
-      new QueryClient({
+    () => {
+      const client = new QueryClient({
         defaultOptions: {
           queries: {
             staleTime: 30_000,
             refetchOnWindowFocus: false,
           },
         },
-      }),
+      });
+      setAuthQueryClient(client);
+      return client;
+    },
   );
 
   return (

@@ -1,9 +1,10 @@
-import { cookies } from 'next/headers';
-import { Join } from './Join';
+'use client';
 
-export async function AuthenticatedJoin() {
-  const cookieStore = await cookies();
-  const isAuthenticated = Boolean(cookieStore.get('accessToken')?.value);
+import { Join } from './Join';
+import { useAuthStore } from '@/lib/store/authStore';
+
+export function AuthenticatedJoin() {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   return <Join isAuthenticated={isAuthenticated} />;
 }
