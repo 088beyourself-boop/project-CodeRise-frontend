@@ -38,9 +38,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    return NextResponse.json(
-      { error: 'Unable to login' },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: 'Unable to login' }, { status: 502 });
   }
 }

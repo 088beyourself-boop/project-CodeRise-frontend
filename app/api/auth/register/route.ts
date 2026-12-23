@@ -39,9 +39,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    return NextResponse.json(
-      { error: 'Unable to register' },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: 'Unable to register' }, { status: 502 });
   }
 }

@@ -1,7 +1,4 @@
-import {
-  LoginRequest,
-  RegisterRequest,
-} from '@/types/api';
+import { LoginRequest, RegisterRequest } from '@/types/api';
 import { clientApi, refreshSessionOnce } from './clientApi';
 import { User } from '@/types';
 import type { AxiosRequestConfig } from 'axios';
@@ -20,9 +17,7 @@ export const refreshSession = async (): Promise<void> => {
   await refreshSessionOnce();
 };
 
-export const getMe = async (
-  config?: AxiosRequestConfig,
-): Promise<User> => {
+export const getMe = async (config?: AxiosRequestConfig): Promise<User> => {
   const { data } = await clientApi.get<User>('/auth/me', config);
   return data;
 };

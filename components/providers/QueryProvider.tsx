@@ -9,20 +9,18 @@ type QueryProviderProps = Readonly<{
 }>;
 
 export function QueryProvider({ children }: QueryProviderProps) {
-  const [queryClient] = useState(
-    () => {
-      const client = new QueryClient({
-        defaultOptions: {
-          queries: {
-            staleTime: 30_000,
-            refetchOnWindowFocus: false,
-          },
+  const [queryClient] = useState(() => {
+    const client = new QueryClient({
+      defaultOptions: {
+        queries: {
+          staleTime: 30_000,
+          refetchOnWindowFocus: false,
         },
-      });
-      setAuthQueryClient(client);
-      return client;
-    },
-  );
+      },
+    });
+    setAuthQueryClient(client);
+    return client;
+  });
 
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>

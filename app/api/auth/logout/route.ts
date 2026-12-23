@@ -29,12 +29,13 @@ export async function POST() {
       }
 
       let refreshSucceeded = false;
+      let refreshSetCookie: string | string[] | undefined;
       try {
         const refreshApi = await createServerApi();
         const refreshRes = await refreshApi.post('/auth/refresh');
-        const refreshSetCookie = refreshRes.headers['set-cookie'];
+        refreshSetCookie = refreshRes.headers['set-cookie'];
 
-        if (refreshRes.status !== 200 || !refreshSetCookie) {
+        if (refreshRes.status !== 200 || !refreshSetCookie?.length) {
           return NextResponse.json(
             { message: 'Не вдалося оновити сесію' },
             { status: 502 },
@@ -42,8 +43,7 @@ export async function POST() {
         }
         refreshSucceeded = true;
 
-        const refreshedCookieHeader =
-          getCookieHeader(refreshSetCookie);
+        const refreshedCookieHeader = getCookieHeader(refreshSetCookie);
         const logoutApi = await createServerApi(refreshedCookieHeader);
         const logoutRes = await logoutApi.post('/auth/logout');
         const logoutSetCookie = logoutRes.headers['set-cookie'];
@@ -52,26 +52,30 @@ export async function POST() {
         if (!logoutSetCookie) clearAuthCookies(response);
         return response;
       } catch (refreshError) {
+        if (refreshSucceeded) {
+          const logoutStatus = isAxiosError(refreshError)
+            ? refreshError.response?.status
+            : undefined;
+          const response = NextResponse.json(
+            {
+              ...(logoutStatus === 401 && { code: 'LOGOUT_RETRY_FAILED' }),
+              message:
+                logoutStatus === 403
+                  ? 'Повторний logout не дозволено'
+                  : logoutStatus
+                    ? 'Не вдалося вийти'
+                    : 'Не вдалося зв’язатися з сервером',
+            },
+            { status: logoutStatus ?? 502 },
+          );
+          copySetCookieHeaders(response, refreshSetCookie);
+          return response;
+        }
+
         if (isAxiosError(refreshError)) {
           const refreshStatus = refreshError.response?.status;
-          if (refreshSucceeded && refreshStatus === 401) {
-            return NextResponse.json(
-              {
-                code: 'LOGOUT_RETRY_FAILED',
-                message: 'Повторний logout не вдався',
-              },
-              { status: 401 },
-            );
-          }
-          if (refreshSucceeded && refreshStatus === 403) {
-            return NextResponse.json(
-              { message: 'Повторний logout не дозволено' },
-              { status: 403 },
-            );
-          }
           if (refreshStatus === 401) {
-            const setCookie =
-              refreshError.response?.headers?.['set-cookie'];
+            const setCookie = refreshError.response?.headers?.['set-cookie'];
             const response = NextResponse.json(
               {
                 code: 'SESSION_INVALID',
@@ -105,10 +109,7 @@ export async function POST() {
     }
 
     if (status && status >= 500) {
-      return NextResponse.json(
-        { message: 'Не вдалося вийти' },
-        { status },
-      );
+      return NextResponse.json({ message: 'Не вдалося вийти' }, { status });
     }
 
     return NextResponse.json(

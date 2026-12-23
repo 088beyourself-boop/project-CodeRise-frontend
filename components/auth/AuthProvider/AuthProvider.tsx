@@ -20,15 +20,9 @@ const AuthProvider = ({ children }: Props) => {
   const clearIsAuthenticated = useAuthStore(
     (state) => state.clearIsAuthenticated,
   );
-  const setAuthInitialized = useAuthStore(
-    (state) => state.setAuthInitialized,
-  );
-  const setAuthCheckError = useAuthStore(
-    (state) => state.setAuthCheckError,
-  );
-  const authCheckRetry = useAuthStore(
-    (state) => state.authCheckRetry,
-  );
+  const setAuthInitialized = useAuthStore((state) => state.setAuthInitialized);
+  const setAuthCheckError = useAuthStore((state) => state.setAuthCheckError);
+  const authCheckRetry = useAuthStore((state) => state.authCheckRetry);
 
   useEffect(() => {
     const initialize = async () => {
@@ -100,31 +94,16 @@ type ProtectedRouteProps = {
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const router = useRouter();
-  const isAuthInitialized = useAuthStore(
-    (state) => state.isAuthInitialized,
-  );
+  const isAuthInitialized = useAuthStore((state) => state.isAuthInitialized);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const hasAuthCheckError = useAuthStore(
-    (state) => state.hasAuthCheckError,
-  );
-  const retryAuthCheck = useAuthStore(
-    (state) => state.retryAuthCheck,
-  );
+  const hasAuthCheckError = useAuthStore((state) => state.hasAuthCheckError);
+  const retryAuthCheck = useAuthStore((state) => state.retryAuthCheck);
 
   useEffect(() => {
-    if (
-      isAuthInitialized &&
-      !isAuthenticated &&
-      !hasAuthCheckError
-    ) {
+    if (isAuthInitialized && !isAuthenticated && !hasAuthCheckError) {
       router.replace('/auth/login');
     }
-  }, [
-    hasAuthCheckError,
-    isAuthInitialized,
-    isAuthenticated,
-    router,
-  ]);
+  }, [hasAuthCheckError, isAuthInitialized, isAuthenticated, router]);
 
   if (!isAuthInitialized) {
     return <Spinner />;

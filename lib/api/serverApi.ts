@@ -4,8 +4,7 @@ import { getBackendApiUrl } from './backendUrl';
 
 export async function createServerApi(cookieHeader?: string) {
   const cookieStore = await cookies();
-  const resolvedCookieHeader =
-    cookieHeader ?? cookieStore.toString();
+  const resolvedCookieHeader = cookieHeader ?? cookieStore.toString();
 
   return axios.create({
     baseURL: getBackendApiUrl(),

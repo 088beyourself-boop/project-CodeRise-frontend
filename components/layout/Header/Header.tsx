@@ -116,15 +116,12 @@ export function Header() {
       router.push('/auth/login');
     },
     onError: (error) => {
-      const status = isAxiosError(error)
-        ? error.response?.status
-        : undefined;
+      const status = isAxiosError(error) ? error.response?.status : undefined;
 
       if (
         status === 401 &&
-        (isAxiosError(error)
-          ? error.response?.data?.code
-          : undefined) === 'SESSION_INVALID'
+        (isAxiosError(error) ? error.response?.data?.code : undefined) ===
+          'SESSION_INVALID'
       ) {
         setIsLogoutOpen(false);
         setMenuOpen(false);

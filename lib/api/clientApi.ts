@@ -39,13 +39,11 @@ export function refreshSessionOnce(): Promise<void> {
 const isExcludedFromRefresh = (url?: string) =>
   Boolean(
     url &&
-      (
-        url.includes('/auth/login') ||
-        url.includes('/auth/register') ||
-        url.includes('/auth/session') ||
-        url.includes('/auth/logout') ||
-        url.includes('/auth/refresh')
-      ),
+    (url.includes('/auth/login') ||
+      url.includes('/auth/register') ||
+      url.includes('/auth/session') ||
+      url.includes('/auth/logout') ||
+      url.includes('/auth/refresh')),
   );
 
 clientApi.interceptors.response.use(

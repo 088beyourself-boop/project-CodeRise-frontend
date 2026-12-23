@@ -2,9 +2,7 @@ import { NextResponse } from 'next/server';
 
 type SetCookieHeader = string | string[] | undefined;
 
-export function getSetCookieHeaders(
-  setCookie: SetCookieHeader,
-): string[] {
+export function getSetCookieHeaders(setCookie: SetCookieHeader): string[] {
   if (!setCookie) return [];
   return Array.isArray(setCookie) ? setCookie : [setCookie];
 }
