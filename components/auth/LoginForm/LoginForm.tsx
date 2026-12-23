@@ -7,11 +7,13 @@ import { AxiosApiError, LoginRequest } from '@/types/api';
 import { login } from '@/lib/api/auth';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
+import { useAuthStore } from '@/lib/store/authStore';
 
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState('');
   const queryClient = useQueryClient();
+  const setUser = useAuthStore((state) => state.setUser);
 
   const handleSubmit = async (formData: FormData) => {
     try {
@@ -19,7 +21,8 @@ export function LoginForm() {
       const res = await login(formValues);
 
       if (res) {
-        await queryClient.invalidateQueries({ queryKey: ['me'] });
+        setUser(res);
+        queryClient.setQueryData(['me'], res);
         router.push('/profile');
       } else {
         setError('Invalid email or password');

@@ -8,10 +8,12 @@ import { useState } from 'react';
 import { AxiosApiError, RegisterRequest } from '@/types/api';
 import { register } from '@/lib/api/auth';
 import { useQueryClient } from '@tanstack/react-query';
+import { useAuthStore } from '@/lib/store/authStore';
 
 export function RegistrationForm() {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const setUser = useAuthStore((state) => state.setUser);
 
   const [error, setError] = useState('');
 
@@ -21,7 +23,8 @@ export function RegistrationForm() {
       const res = await register(formValues);
 
       if (res) {
-        await queryClient.invalidateQueries({ queryKey: ['me'] });
+        setUser(res);
+        queryClient.setQueryData(['me'], res);
         router.push('/profile');
       } else {
         setError('Invalid email or password');

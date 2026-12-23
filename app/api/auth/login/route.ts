@@ -1,7 +1,6 @@
 import { createServerApi } from '@/lib/api/serverApi';
-import { AxiosApiError } from '@/types/api';
-import { parseSetCookie } from 'cookie';
-import { cookies } from 'next/headers';
+import { copySetCookieHeaders } from '@/lib/api/cookieHeaders';
+import { isAxiosError } from 'axios';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
@@ -9,32 +8,36 @@ export async function POST(req: NextRequest) {
   try {
     const serverApi = await createServerApi();
     const apiRes = await serverApi.post('/auth/login', body);
-    const cookieStore = await cookies();
     const setCookie = apiRes.headers['set-cookie'];
 
-    if (setCookie) {
-      const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
-
-      for (const cookieStr of cookieArray) {
-        const parsed = parseSetCookie(cookieStr);
-
-        if (parsed.value) {
-          cookieStore.set(parsed.name, parsed.value, parsed);
-        }
-      }
-      return NextResponse.json(apiRes.data);
+    if (!setCookie) {
+      return NextResponse.json(
+        { error: 'Login response did not include cookies' },
+        { status: 502 },
+      );
     }
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const response = NextResponse.json(apiRes.data, {
+      status: apiRes.status,
+    });
+    copySetCookieHeaders(response, setCookie);
+    return response;
   } catch (error) {
-    return NextResponse.json(
-      {
-        error:
-          (error as AxiosApiError).response?.data?.error ??
-          (error as AxiosApiError).message,
-      },
-      {
-        status: (error as AxiosApiError).status ?? 502,
-      },
-    );
+    if (isAxiosError(error)) {
+      const status = error.response?.status;
+      if (status) {
+        return NextResponse.json(
+          {
+            error:
+              error.response?.data?.error ??
+              error.response?.data?.message ??
+              error.message,
+          },
+          { status },
+        );
+      }
+    }
+
+    return NextResponse.json({ error: 'Unable to login' }, { status: 502 });
   }
 }
