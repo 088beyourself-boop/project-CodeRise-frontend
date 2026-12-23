@@ -1,0 +1,191 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: var(--page-padding);
+  padding-top: clamp(20px, 100dvh - 402px, 185px);
+  border: 0;
+  overflow-y: auto;
+  color: inherit;
+  background-color: rgb(0 0 0 / 30%);
+}
+
+.modal {
+  width: 100%;
+  max-width: 335px;
+  min-height: 382px;
+  padding: 20px 20px 64px;
+  border-radius: 24px;
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.closeBtn {
+  display: flex;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: var(--font-size-heading-3);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.text {
+  margin: 0 0 32px;
+}
+
+.error {
+  margin: -16px 0 16px;
+  color: var(--color-red);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cancelBtn,
+.confirmBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 11px 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.confirmBtn {
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+}
+
+.confirmBtn:hover,
+.confirmBtn:focus-visible {
+  border-color: var(--color-electric-violet);
+  background-color: var(--color-electric-violet-lighter);
+  color: var(--color-electric-violet-darker);
+  outline: none;
+}
+
+.cancelBtn {
+  border-color: var(--color-border);
+  background-color: var(--color-neutral-lightest);
+  color: inherit;
+}
+
+.cancelBtn:hover,
+.cancelBtn:focus-visible {
+  border-color: transparent;
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+  outline: none;
+}
+
+.cancelBtn:disabled,
+.confirmBtn:disabled,
+.closeBtn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .modal {
+    max-width: 703px;
+    margin-block: auto;
+    min-height: 285px;
+    padding: 32px 32px 64px;
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .cancelBtn,
+  .confirmBtn {
+    width: 204px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .backdrop {
+    padding: var(--page-padding);
+  }
+
+  .title {
+    font-size: var(--font-size-heading-3);
+  }
+}
+
+@media (min-width: 1440px) {
+  .modal {
+    max-width: 768px;
+    min-height: 312px;
+    padding: 24px 24px 64px;
+  }
+
+  .title {
+    font-size: var(--font-size-heading-3);
+    margin-top: 8px;
+  }
+
+  .text {
+    font-size: var(--font-size-text-medium);
+  }
+}
+
+@media (max-height: 480px) {
+  .modal {
+    min-height: 0;
+    padding-block: 16px;
+  }
+
+  .text {
+    margin-bottom: 16px;
+  }
+
+  .error {
+    margin-top: 0;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}

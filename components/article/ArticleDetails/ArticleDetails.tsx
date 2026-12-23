@@ -1,6 +1,6 @@
 import styles from './ArticleDetails.module.css';
 import { SaveArticleButton } from './SaveArticleButton';
-import Image from 'next/image'
+import Image from 'next/image';
 
 export interface ArticleItem {
   id: string;
@@ -132,10 +132,7 @@ export function ArticleDetails({
                 <span className={styles.cardCategory}>{story.category}</span>
               )}
               <h3 className={styles.cardTitle}>
-                <a
-                  href={`/articles/${story.id}`}
-                  className={styles.cardLink}
-                >
+                <a href={`/articles/${story.id}`} className={styles.cardLink}>
                   {story.title}
                 </a>
               </h3>

@@ -1,15 +1,17 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "placehold.co",
-      },
       new URL('https://ftp.goit.study/img/harmoniq/users/*'),
+      new URL('https://ftp.goit.study/img/habits/**'),
+      new URL('https://res.cloudinary.com/**'),
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
     ],
   },
 };
