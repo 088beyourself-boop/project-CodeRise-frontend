@@ -77,6 +77,20 @@
   line-height: 1.5;
 }
 
+.separator {
+  flex: none;
+  width: 9px;
+  font-size: var(--font-size-text-medium);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 .cardLink {
   display: flex;
   min-height: 50px;
@@ -179,6 +193,10 @@
 @media (min-width: 1440px) {
   .section {
     padding-block: 72px;
+  }
+
+  .separator {
+    width: 12px;
   }
 
   .list {
