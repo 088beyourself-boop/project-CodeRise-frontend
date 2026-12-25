@@ -3,9 +3,12 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getCategories } from '@/lib/api/categories';
+import { showErrorToast } from '@/lib/utils/toast';
 import { HabbitsArticles } from '../HabbitsArticles/HabbitsArticles';
 import { Spinner } from '@/components/common/Spinner/Spinner';
 import styles from './ArticlesContent.module.css';
+
+const categoriesErrorMessage = 'Не вдалося завантажити категорії.';
 
 export function ArticlesContent() {
   const [category, setCategory] = useState<string>();
@@ -31,11 +34,16 @@ export function ArticlesContent() {
     data: categories = [],
     isPending,
     isError,
+    errorUpdatedAt,
     refetch,
   } = useQuery({
     queryKey: ['categories'],
     queryFn: ({ signal }) => getCategories(signal),
   });
+
+  useEffect(() => {
+    if (isError) showErrorToast(categoriesErrorMessage);
+  }, [isError, errorUpdatedAt]);
 
   return (
     <div className={styles.content}>
@@ -43,7 +51,7 @@ export function ArticlesContent() {
         <Spinner />
       ) : isError ? (
         <div role="alert">
-          <p>Не вдалося завантажити категорії.</p>
+          <p>{categoriesErrorMessage}</p>
           <button type="button" onClick={() => void refetch()}>
             Спробувати ще раз
           </button>

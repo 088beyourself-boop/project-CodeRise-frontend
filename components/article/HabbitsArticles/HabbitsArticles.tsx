@@ -2,11 +2,15 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { getArticles } from '@/lib/api/articles';
+import { showErrorToast } from '@/lib/utils/toast';
 import { Pagination } from '@/components/common/Pagination/Pagination';
 import { Spinner } from '@/components/common/Spinner/Spinner';
 import styles from './HabbitsArticles.module.css';
+
+const articlesErrorMessage = 'Не вдалося завантажити статті. Спробуйте ще раз.';
 
 type HabbitsArticlesProps = {
   category?: string;
@@ -23,7 +27,7 @@ export function HabbitsArticles({
     data,
     isPending,
     isError,
-    error,
+    errorUpdatedAt,
     hasNextPage,
     fetchNextPage,
     isFetching,
@@ -47,12 +51,16 @@ export function HabbitsArticles({
 
   const articles = data?.pages.flatMap((page) => page.data) ?? [];
 
+  useEffect(() => {
+    if (isError) showErrorToast(articlesErrorMessage);
+  }, [isError, errorUpdatedAt]);
+
   if (isPending) {
     return <Spinner />;
   }
 
   if (isError && !data) {
-    return <p role="alert">{error.message}</p>;
+    return <p role="alert">{articlesErrorMessage}</p>;
   }
 
   return (
