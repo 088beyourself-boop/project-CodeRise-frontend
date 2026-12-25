@@ -5,9 +5,15 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     remotePatterns: [
+    {
+        protocol: 'https',
+        hostname: 'ftp.goit.study',
+        pathname: '/**',
+      },
       {
         protocol: "https",
         hostname: "placehold.co",
+        pathname: '/**',
       },
       new URL('https://ftp.goit.study/img/harmoniq/users/*'),
     ],
