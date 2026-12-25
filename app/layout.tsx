@@ -7,6 +7,8 @@ import { Footer } from '@/components/layout/Footer/Footer';
 import { Header } from '@/components/layout/Header/Header';
 import { AppProviders } from '@/components/providers/AppProviders';
 import AuthProvider from '@/components/auth/AuthProvider/AuthProvider';
+import 'izitoast/dist/css/iziToast.min.css';
+import '@/lib/utils/toast.css';
 
 const inter = Inter({
   variable: '--font-inter',
