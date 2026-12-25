@@ -18,7 +18,7 @@ export type RegisterRequest = {
   password: string;
 };
 
-export type AxiosApiError = AxiosError<{ error: string }>;
+export type AxiosApiError = AxiosError<{ message: string }>;
 
 export type LoginRequest = {
   email: string;
