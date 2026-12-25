@@ -57,7 +57,29 @@ export function Popular() {
                   </p>
 
                   <p className={styles.metaLine}>
-                    <time dateTime={article.date}>{article.date}</time>
+                    <time dateTime={article.date}>
+                      {new Date(article.date).toLocaleDateString('uk-UA', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        timeZone: 'UTC',
+                      })}
+                    </time>
+
+                    <span className={styles.separator} aria-hidden="true">
+                      •
+                    </span>
+
+                    <span className={styles.rate}>
+                      {article.rate}
+                      <Image
+                        className={styles.bookmarkIcon}
+                        src="/icons/bookmark.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                      />
+                    </span>
                   </p>
 
                   <div className={styles.cardActions}>

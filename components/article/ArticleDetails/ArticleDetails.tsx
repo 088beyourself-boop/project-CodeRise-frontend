@@ -137,13 +137,36 @@ export function ArticleDetails({
                 </a>
               </h3>
               <div className={styles.cardFooter}>
-                {story.stats && <span>{story.stats}</span>}
+                <p className={styles.cardMetaLine}>
+                  <time>{story.publishedAt}</time>
+                  {story.stats !== undefined && (
+                    <>
+                      <span className={styles.separator} aria-hidden="true">
+                        •
+                      </span>
+                      <span className={styles.rate}>
+                        {story.stats}
+                        <Image
+                          src="/icons/bookmark.svg"
+                          alt=""
+                          width={16}
+                          height={16}
+                        />
+                      </span>
+                    </>
+                  )}
+                </p>
                 <button
                   type="button"
                   className={styles.cardBookmarkBtn}
                   aria-label="Зберегти статтю"
                 >
-                  ♡
+                  <Image
+                    src="/icons/bookmark.svg"
+                    alt=""
+                    width={24}
+                    height={24}
+                  />
                 </button>
               </div>
             </article>
