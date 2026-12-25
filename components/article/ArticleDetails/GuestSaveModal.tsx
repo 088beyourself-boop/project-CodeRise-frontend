@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useId, type MouseEvent } from 'react';
-import Link from 'next/link';
-import styles from './ArticleDetails.module.css';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
 
 interface GuestSaveModalProps {
   isOpen: boolean;
@@ -10,84 +10,28 @@ interface GuestSaveModalProps {
 }
 
 export function GuestSaveModal({ isOpen, onClose }: GuestSaveModalProps) {
-  const titleId = useId();
-  const descriptionId = useId();
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+  const router = useRouter();
+  const [isNavigating, setIsNavigating] = useState(false);
 
   if (!isOpen) {
     return null;
   }
 
-  const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) {
-      onClose();
-    }
+  const navigateTo = (href: string) => {
+    setIsNavigating(true);
+    onClose();
+    router.push(href);
   };
 
   return (
-    <div
-      className={styles.modalBackdrop}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      aria-describedby={descriptionId}
-      onClick={handleBackdropClick}
-    >
-      <div className={styles.modalCard}>
-        <button
-          type="button"
-          className={styles.modalClose}
-          onClick={onClose}
-          aria-label="Закрити вікно"
-        >
-          ×
-        </button>
-
-        <h2 id={titleId} className={styles.modalTitle}>
-          Збереження доступне після входу
-        </h2>
-        <p id={descriptionId} className={styles.modalText}>
-          Увійдіть в акаунт або зареєструйтеся, щоб зберігати статті та
-          популярні історії до власної добірки.
-        </p>
-
-        <div className={styles.modalActions}>
-          <Link
-            href="/login"
-            className={styles.modalPrimaryLink}
-            onClick={onClose}
-          >
-            Увійти
-          </Link>
-          <Link
-            href="/register"
-            className={styles.modalSecondaryLink}
-            onClick={onClose}
-          >
-            Зареєструватися
-          </Link>
-        </div>
-      </div>
-    </div>
+    <ConfirmModal
+      title="Помилка під час збереження"
+      text="Щоб зберегти статтю вам треба увійти, якщо ще немає облікового запису зареєструйтесь"
+      confirmButtonText="Зареєструватись"
+      cancelButtonText="Увійти"
+      isLoading={isNavigating}
+      onConfirm={() => navigateTo('/auth/register')}
+      onCancel={() => navigateTo('/auth/login')}
+    />
   );
 }
