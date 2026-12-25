@@ -75,7 +75,7 @@ export function Popular() {
                       disabled
                     >
                       <Image
-                        src="/header/bookmark-logo.svg"
+                        src="/icons/bookmark.svg"
                         alt=""
                         width={24}
                         height={24}
