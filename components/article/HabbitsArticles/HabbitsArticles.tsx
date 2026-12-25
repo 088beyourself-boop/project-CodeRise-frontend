@@ -108,7 +108,7 @@ export function HabbitsArticles({
                   <span className={styles.rate}>
                     {article.rate}
                     <Image
-                      src="/header/bookmark-logo.svg"
+                      src="/icons/bookmark.svg"
                       alt=""
                       width={16}
                       height={16}
@@ -131,7 +131,7 @@ export function HabbitsArticles({
                     disabled
                   >
                     <Image
-                      src="/header/bookmark-logo.svg"
+                      src="/icons/bookmark.svg"
                       alt=""
                       width={24}
                       height={24}
