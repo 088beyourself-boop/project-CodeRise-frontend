@@ -1,3 +1,5 @@
+import { AxiosError } from 'axios';
+
 export type ApiError = {
   message: string;
 };
@@ -8,4 +10,21 @@ export type PaginatedResponse<T> = {
   perPage: number;
   totalItems: number;
   totalPages: number;
+};
+
+export type RegisterRequest = {
+  name: string;
+  email: string;
+  password: string;
+};
+
+export type AxiosApiError = AxiosError<{ error: string }>;
+
+export type LoginRequest = {
+  email: string;
+  password: string;
+};
+
+export type CheckSessionRequest = {
+  success: boolean;
 };
