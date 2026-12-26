@@ -1,0 +1,194 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-medium, 16px);
+  background-color: var(--color-electric-violet-lighter, #f1deff);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.cardContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 288px;
+  padding: 16px;
+}
+
+.category {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cardTitle {
+  width: 100%;
+  margin-top: 8px;
+  font-size: var(--font-size-heading-6);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.metaLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.separator {
+  flex: none;
+  width: 9px;
+  font-size: var(--font-size-text-medium);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.cardActions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.cardLink {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.cardLink:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.bookmarkButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.bookmarkButton svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.bookmarkButton:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.bookmarkButton:disabled {
+  cursor: not-allowed;
+}
+
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (min-width: 375px) {
+  .cardContent {
+    padding: 24px;
+  }
+
+  .cardLink {
+    padding: 6px 12px;
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .cardContent {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .separator {
+    width: 12px;
+  }
+
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cardContent {
+    min-height: 308px;
+  }
+
+  .cardTitle {
+    font-size: 26px;
+  }
+}

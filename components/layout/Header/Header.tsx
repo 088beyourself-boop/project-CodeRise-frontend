@@ -1,16 +1,18 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Container } from '@/components/common/Container/Container';
 import { Logo } from '@/components/common/Logo/Logo';
-import { getMe, logoutRequest } from '@/lib/api/clientApi';
 import type { User } from '@/types';
 import styles from './Header.module.css';
 import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
+import { logoutRequest } from '@/lib/api/auth';
+import { useAuthStore } from '@/lib/store/authStore';
+import { isAxiosError } from 'axios';
 
 const navigation = [
   { href: '/', label: 'Головна' },
@@ -94,11 +96,10 @@ export function Header() {
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
-  const { data: user } = useQuery({
-    queryKey: ['me'],
-    queryFn: getMe,
-    retry: false,
-  });
+  const user = useAuthStore((state) => state.user);
+  const clearIsAuthenticated = useAuthStore(
+    (state) => state.clearIsAuthenticated,
+  );
 
   const {
     mutate: logout,
@@ -111,8 +112,23 @@ export function Header() {
       setIsLogoutOpen(false);
       setMenuOpen(false);
       queryClient.clear();
-      queryClient.setQueryData(['me'], null);
+      clearIsAuthenticated();
       router.push('/auth/login');
+    },
+    onError: (error) => {
+      const status = isAxiosError(error) ? error.response?.status : undefined;
+
+      if (
+        status === 401 &&
+        (isAxiosError(error) ? error.response?.data?.code : undefined) ===
+          'SESSION_INVALID'
+      ) {
+        setIsLogoutOpen(false);
+        setMenuOpen(false);
+        queryClient.clear();
+        clearIsAuthenticated();
+        router.push('/auth/login');
+      }
     },
   });
 

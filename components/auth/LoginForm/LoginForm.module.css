@@ -38,10 +38,7 @@
 }
 
 .label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 8px;
 }
 
 .input {
@@ -52,11 +49,18 @@
   border-radius: var(--radius-small);
   color: var(--color-muted);
   outline: none;
+  margin-bottom: 24px;
 }
 
 .input:hover,
 .input:focus {
   border-color: var(--color-electric-violet);
+}
+
+.error {
+  color: red;
+  margin-top: -22px;
+  text-align: center;
 }
 
 .btn {
