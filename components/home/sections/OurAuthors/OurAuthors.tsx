@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect } from 'react';
@@ -14,8 +13,7 @@ import styles from './OurAuthors.module.css';
 export function OurAuthors() {
   const { data, isPending, isError, errorUpdatedAt } = useQuery({
     queryKey: ['home-authors'],
-    queryFn: ({ signal }) =>
-      getAuthors({ page: 1, perPage: 4 }, signal),
+    queryFn: ({ signal }) => getAuthors({ page: 1, perPage: 4 }, signal),
   });
 
   useEffect(() => {
