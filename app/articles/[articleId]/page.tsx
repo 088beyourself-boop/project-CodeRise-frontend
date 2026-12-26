@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArticleDetailsClient } from '../../../components/article/ArticleDetails/ArticleDetailsClient';
 import type { ArticleItem } from '../../../components/article/ArticleDetails/ArticleDetails';
+import { ArticleLoadError } from '@/components/article/ArticleDetails/ArticleLoadError';
 
 import { getBackendApiUrl } from '../../../lib/api/backendUrl';
 
@@ -32,8 +33,7 @@ interface RawArticleDoc {
 // const API_BASE_URL =
 //   process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000/api';
 
-const FALLBACK_ARTICLE_IMAGE =
-  'https://placehold.co/640x400/png?text=Article';
+const FALLBACK_ARTICLE_IMAGE = 'https://placehold.co/640x400/png?text=Article';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -89,7 +89,8 @@ function resolveAuthor(raw: RawArticleDoc): string {
     }
   }
   if (isRecord(raw.ownerId)) {
-    const name = raw.ownerId.name ?? raw.ownerId.fullName ?? raw.ownerId.username;
+    const name =
+      raw.ownerId.name ?? raw.ownerId.fullName ?? raw.ownerId.username;
     if (typeof name === 'string' && name.trim()) {
       return name.trim();
     }
@@ -233,29 +234,51 @@ function unwrapListPayload(payload: unknown): unknown[] {
   return [];
 }
 
-const getArticle = cache(async (articleId: string): Promise<ArticleItem | null> => {
-  const baseUrl = getBackendApiUrl();
-  const url = `${baseUrl}/articles/${encodeURIComponent(articleId)}`;
+const getArticle = cache(
+  async (
+    articleId: string,
+  ): Promise<{
+    article: ArticleItem | null;
+    error?: string;
+  }> => {
+    const baseUrl = getBackendApiUrl();
+    const url = `${baseUrl}/articles/${encodeURIComponent(articleId)}`;
 
-  try {
-    const response = await fetch(url, { cache: 'no-store' });
-
-    if (response.status === 400 || response.status === 404) {
-      return null;
+    const response = await fetch(url, { cache: 'no-store' }).catch(() => null);
+    if (!response) {
+      return {
+        article: null,
+        error: 'Не вдалося зв’язатися із сервером. Спробуйте ще раз.',
+      };
     }
 
+    if (response.status === 400 || response.status === 404)
+      return { article: null };
     if (!response.ok) {
-      throw new Error(`Failed to load article: ${response.status}`);
+      return {
+        article: null,
+        error:
+          response.status >= 500
+            ? 'Сервер тимчасово недоступний. Спробуйте пізніше.'
+            : 'Не вдалося завантажити статтю. Спробуйте ще раз.',
+      };
     }
 
-    const data = await response.json();
-    return normalizeArticle(unwrapArticlePayload(data), articleId);
-  } catch {
-    return null;
-  }
-});
+    const data = await response.json().catch(() => null);
+    const article = normalizeArticle(unwrapArticlePayload(data), articleId);
+    return article
+      ? { article }
+      : {
+          article: null,
+          error: 'Не вдалося завантажити статтю. Спробуйте ще раз.',
+        };
+  },
+);
 
-async function getRecommended(articleId: string): Promise<ArticleItem[]> {
+async function getRecommended(articleId: string): Promise<{
+  articles: ArticleItem[];
+  error?: string;
+}> {
   const baseUrl = getBackendApiUrl();
   const url = `${baseUrl}/articles/${encodeURIComponent(articleId)}/recommended`;
 
@@ -263,15 +286,19 @@ async function getRecommended(articleId: string): Promise<ArticleItem[]> {
     const response = await fetch(url, { cache: 'no-store' });
 
     if (!response.ok) {
-      return [];
+      throw new Error('Recommended articles request failed');
     }
 
     const data = await response.json();
-    return unwrapListPayload(data)
+    const articles = unwrapListPayload(data)
       .map((item) => normalizeArticle(item))
       .filter((item): item is ArticleItem => Boolean(item?.id));
+    return { articles };
   } catch {
-    return [];
+    return {
+      articles: [],
+      error: 'Не вдалося завантажити рекомендовані статті. Спробуйте ще раз.',
+    };
   }
 }
 
@@ -279,7 +306,11 @@ export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { articleId } = await params;
-  const article = await getArticle(articleId);
+  const { article, error } = await getArticle(articleId);
+
+  if (error) {
+    return { title: 'Не вдалося завантажити статтю', description: error };
+  }
 
   if (!article) {
     return {
@@ -317,7 +348,9 @@ async function ArticleContent({
   params: Promise<{ articleId: string }>;
 }) {
   const { articleId } = await params;
-  const article = await getArticle(articleId);
+  const { article, error } = await getArticle(articleId);
+
+  if (error) return <ArticleLoadError message={error} />;
 
   if (!article) {
     notFound();
@@ -328,7 +361,8 @@ async function ArticleContent({
   return (
     <ArticleDetailsClient
       article={article}
-      recommendedArticles={recommendedArticles}
+      recommendedArticles={recommendedArticles.articles}
+      recommendedError={recommendedArticles.error}
     />
   );
 }

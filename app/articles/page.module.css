@@ -1,0 +1,24 @@
+.section {
+  padding-block: 48px;
+}
+
+.title {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    padding-block: 72px;
+  }
+
+  .title {
+    margin-bottom: 40px;
+  }
+}

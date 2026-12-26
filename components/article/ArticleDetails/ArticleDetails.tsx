@@ -21,6 +21,7 @@ export interface ArticleItem {
 interface ArticleDetailsProps {
   article: ArticleItem;
   recommendedArticles?: ArticleItem[];
+  recommendedError?: string;
   isAuthenticated?: boolean;
   savedArticleIds?: string[];
   onGuestClick?: () => void;
@@ -32,6 +33,7 @@ const FALLBACK_IMAGE = 'https://placehold.co/640x400/png?text=Article';
 export function ArticleDetails({
   article,
   recommendedArticles = [],
+  recommendedError,
   isAuthenticated = false,
   savedArticleIds = [],
   onGuestClick,
@@ -91,7 +93,9 @@ export function ArticleDetails({
               <SaveArticleButton
                 key={`${article.id}-${Boolean(article.isSaved || savedSet.has(article.id))}`}
                 articleId={article.id}
-                initialSaved={Boolean(article.isSaved || savedSet.has(article.id))}
+                initialSaved={Boolean(
+                  article.isSaved || savedSet.has(article.id),
+                )}
                 isAuthenticated={isAuthenticated}
                 onGuestClick={handleGuestClick}
                 onSavedChange={onSavedChange}
@@ -107,9 +111,12 @@ export function ArticleDetails({
           <h2 id="popular-stories-heading" className={styles.sectionTitle}>
             Популярні історії
           </h2>
+          {recommendedError && <p role="alert">{recommendedError}</p>}
           <div className={styles.cardsGrid}>
             {recommendedArticles.map((story) => {
-              const initialSaved = Boolean(story.isSaved || savedSet.has(story.id));
+              const initialSaved = Boolean(
+                story.isSaved || savedSet.has(story.id),
+              );
 
               return (
                 <article key={story.id} className={styles.card}>
@@ -121,7 +128,9 @@ export function ArticleDetails({
                     className={styles.cardImage}
                   />
                   {story.category && (
-                    <span className={styles.cardCategory}>{story.category}</span>
+                    <span className={styles.cardCategory}>
+                      {story.category}
+                    </span>
                   )}
                   <h3 className={styles.cardTitle}>
                     <a
@@ -132,10 +141,29 @@ export function ArticleDetails({
                     </a>
                   </h3>
                   <div className={styles.cardFooter}>
-                    {story.stats && <span>{story.stats}</span>}
+                    <p className={styles.cardMetaLine}>
+                      <time>{story.publishedAt}</time>
+                      {story.stats !== undefined && (
+                        <>
+                          <span className={styles.separator} aria-hidden="true">
+                            •
+                          </span>
+                          <span className={styles.rate}>
+                            {story.stats}
+                            <Image
+                              src="/icons/bookmark.svg"
+                              alt=""
+                              width={16}
+                              height={16}
+                            />
+                          </span>
+                        </>
+                      )}
+                    </p>
                     <SaveArticleButton
                       key={`${story.id}-${initialSaved}`}
                       articleId={story.id}
+                      iconOnly
                       initialSaved={initialSaved}
                       isAuthenticated={isAuthenticated}
                       onGuestClick={handleGuestClick}

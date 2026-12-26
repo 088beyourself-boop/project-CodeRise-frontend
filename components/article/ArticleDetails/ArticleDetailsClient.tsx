@@ -3,14 +3,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { clientApi } from '@/lib/api/clientApi';
-import {
-  ArticleDetails,
-  type ArticleItem,
-} from './ArticleDetails';
+import { showErrorToast } from '@/lib/utils/toast';
+import { ArticleDetails, type ArticleItem } from './ArticleDetails';
 
 interface ArticleDetailsClientProps {
   article: ArticleItem;
   recommendedArticles?: ArticleItem[];
+  recommendedError?: string;
 }
 
 function extractSavedIds(payload: unknown): string[] {
@@ -52,9 +51,14 @@ function extractSavedIds(payload: unknown): string[] {
 export function ArticleDetailsClient({
   article,
   recommendedArticles = [],
+  recommendedError,
 }: ArticleDetailsClientProps) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [savedArticleIds, setSavedArticleIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (recommendedError) showErrorToast(recommendedError);
+  }, [recommendedError]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -106,6 +110,7 @@ export function ArticleDetailsClient({
     <ArticleDetails
       article={article}
       recommendedArticles={recommendedArticles}
+      recommendedError={recommendedError}
       isAuthenticated={isAuthenticated}
       savedArticleIds={savedArticleIds}
       onSavedChange={handleSavedChange}
