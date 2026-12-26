@@ -7,13 +7,21 @@ import { Container } from '@/components/common/Container/Container';
 import { Spinner } from '@/components/common/Spinner/Spinner';
 import { getArticles } from '@/lib/api/articles';
 import styles from './Popular.module.css';
+import { useEffect } from 'react';
+import { showErrorToast } from '@/lib/utils/toast';
 
 export function Popular() {
-  const { data, isPending, isError } = useQuery({
+  const { data, isPending, isError, errorUpdatedAt } = useQuery({
     queryKey: ['home-articles', 'popular'],
     queryFn: ({ signal }) =>
       getArticles({ page: 1, perPage: 4, type: 'popular' }, signal),
   });
+
+  useEffect(() => {
+    if (isError) {
+      showErrorToast('Не вдалося завантажити статті.');
+    }
+  }, [isError, errorUpdatedAt]);
 
   const articles = data?.data ?? [];
 
