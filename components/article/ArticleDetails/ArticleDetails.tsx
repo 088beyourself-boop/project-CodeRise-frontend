@@ -89,8 +89,7 @@ export function ArticleDetails({
             <aside className={styles.saveCard} aria-label="Збереження статті">
               <h2 className={styles.saveTitle}>Збережіть собі статтю</h2>
               <p className={styles.saveText}>
-                Щоб не загубити корисний матеріал, збережіть його до власної
-                добірки.
+                Вона буде доступна у вашому профілі у розділі збережене
               </p>
               <SaveArticleButton
                 key={`${article.id}-${savedSet.has(article.id)}`}
