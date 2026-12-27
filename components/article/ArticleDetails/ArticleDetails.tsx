@@ -23,6 +23,7 @@ interface ArticleDetailsProps {
   recommendedArticles?: ArticleItem[];
   recommendedError?: string;
   isAuthenticated?: boolean;
+  isSaveDisabled?: boolean;
   savedArticleIds?: string[];
   onGuestClick?: () => void;
   onSavedChange?: (articleId: string, saved: boolean) => void;
@@ -35,6 +36,7 @@ export function ArticleDetails({
   recommendedArticles = [],
   recommendedError,
   isAuthenticated = false,
+  isSaveDisabled = false,
   savedArticleIds = [],
   onGuestClick,
   onSavedChange,
@@ -91,12 +93,11 @@ export function ArticleDetails({
                 добірки.
               </p>
               <SaveArticleButton
-                key={`${article.id}-${Boolean(article.isSaved || savedSet.has(article.id))}`}
+                key={`${article.id}-${savedSet.has(article.id)}`}
                 articleId={article.id}
-                initialSaved={Boolean(
-                  article.isSaved || savedSet.has(article.id),
-                )}
+                initialSaved={savedSet.has(article.id)}
                 isAuthenticated={isAuthenticated}
+                disabled={isSaveDisabled}
                 onGuestClick={handleGuestClick}
                 onSavedChange={onSavedChange}
               />
@@ -114,9 +115,7 @@ export function ArticleDetails({
           {recommendedError && <p role="alert">{recommendedError}</p>}
           <div className={styles.cardsGrid}>
             {recommendedArticles.map((story) => {
-              const initialSaved = Boolean(
-                story.isSaved || savedSet.has(story.id),
-              );
+              const initialSaved = savedSet.has(story.id);
 
               return (
                 <article key={story.id} className={styles.card}>
@@ -166,6 +165,7 @@ export function ArticleDetails({
                       iconOnly
                       initialSaved={initialSaved}
                       isAuthenticated={isAuthenticated}
+                      disabled={isSaveDisabled}
                       onGuestClick={handleGuestClick}
                       onSavedChange={onSavedChange}
                     />
