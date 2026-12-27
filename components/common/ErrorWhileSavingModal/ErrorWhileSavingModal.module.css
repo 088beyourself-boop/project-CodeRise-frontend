@@ -53,22 +53,44 @@
   justify-content: center;
 }
 .actions a {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  gap: 8px;
   border-radius: var(--radius-small);
-  height: 50px;
+  height: 48px;
   font-weight: 500;
   font-size: var(--font-size-text-regular);
+  line-height: 1.5;
+  color: var(--color-neutral-darkest);
   border: 1px solid var(--color-border);
   background: rgb(0 0 0 / 5%);
 }
 .actions a:last-child {
   background: var(--color-electric-violet);
-  color: white;
-  border-color: transparent;
+  color: var(--color-white);
+  border-color: var(--color-electric-violet);
 }
-.actions a:hover {
-  filter: brightness(0.87);
+.actions a:first-child:hover,
+.actions a:first-child:focus-visible {
+  background: var(--color-electric-violet);
+  color: var(--color-white);
+  border-color: var(--color-electric-violet);
+}
+.actions a:first-child:active {
+  background: var(--color-electric-violet-darker);
+  color: var(--color-white);
+  border-color: var(--color-electric-violet-darker);
+}
+.actions a:last-child:hover,
+.actions a:last-child:focus-visible {
+  background: var(--color-electric-violet-lighter);
+  color: var(--color-neutral-darkest);
+}
+.actions a:last-child:active {
+  background: var(--color-electric-violet-light);
+  color: var(--color-neutral-darkest);
 }
 .close:hover {
   color: var(--color-electric-violet);
@@ -87,7 +109,7 @@
     flex-direction: row;
   }
   .actions a {
-    width: 205px;
+    width: 203px;
   }
   .close {
     right: 28px;

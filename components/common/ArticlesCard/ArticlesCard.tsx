@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { SaveArticleButton } from '@/components/article/ArticleDetails/SaveArticleButton';
 import { ErrorWhileSavingModal } from '@/components/common/ErrorWhileSavingModal/ErrorWhileSavingModal';
 import { useAuthStore } from '@/lib/store/authStore';
+import { syncSavedArticle } from '@/lib/api/savedArticles';
 import type { Article } from '@/types';
 import styles from './ArticlesCard.module.css';
 
@@ -19,17 +20,7 @@ export function ArticlesCard({ article }: { article: Article }) {
   const saved = user?.savedArticles?.includes(article._id) ?? false;
 
   function handleSavedChange(id: string, added: boolean) {
-    const current = useAuthStore.getState();
-    if (!current.user || current.user._id !== user?._id) return;
-    const ids = new Set(current.user.savedArticles);
-    if (added) ids.add(id);
-    else ids.delete(id);
-    const updated = { ...current.user, savedArticles: Array.from(ids) };
-    current.setUser(updated);
-    client.setQueryData(['me'], updated);
-    for (const key of ['articles', 'home-articles', 'saved-articles']) {
-      void client.invalidateQueries({ queryKey: [key] });
-    }
+    syncSavedArticle(client, user?._id, id, added);
   }
   return (
     <article className={styles.card}>
