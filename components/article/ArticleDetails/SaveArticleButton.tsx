@@ -11,6 +11,7 @@ interface SaveArticleButtonProps {
   articleId: string;
   initialSaved?: boolean;
   iconOnly?: boolean;
+  disabled?: boolean;
   isAuthenticated: boolean;
   onGuestClick: () => void;
   onSavedChange?: (articleId: string, saved: boolean) => void;
@@ -20,6 +21,7 @@ export function SaveArticleButton({
   articleId,
   initialSaved = false,
   iconOnly = false,
+  disabled = false,
   isAuthenticated,
   onGuestClick,
   onSavedChange,
@@ -32,7 +34,7 @@ export function SaveArticleButton({
   const handleClick = async (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
 
-    if (isSubmitting) {
+    if (disabled || isSubmitting) {
       return;
     }
 
@@ -83,7 +85,7 @@ export function SaveArticleButton({
       type="button"
       className={iconOnly ? styles.cardBookmarkBtn : styles.saveButton}
       onClick={handleClick}
-      disabled={isSubmitting}
+      disabled={disabled || isSubmitting}
       aria-pressed={isSaved}
       aria-busy={isSubmitting}
       aria-label={
