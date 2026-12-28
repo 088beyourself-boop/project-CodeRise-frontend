@@ -27,7 +27,7 @@ const Hero = () => {
             alt="Людина веде щоденник за деревʼяним столом поруч із чашкою чаю"
             preload
             fill
-            sizes="(min-width: 1440px) 640px, (min-width: 768px) 336px, 335px"
+            sizes="(min-width: 1376px) 640px, (min-width: 768px) calc((100vw - 96px) / 2), calc(100vw - 40px)"
           />
         </div>
       </Container>

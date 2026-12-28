@@ -79,7 +79,7 @@
   }
 
   .heroTextWrapper {
-    flex-basis: calc((100%-32px) / 2);
+    flex-basis: calc((100% - 32px) / 2);
   }
 
   .mainTitle {
@@ -92,7 +92,7 @@
 
   .heroImgWrapper {
     height: 336px;
-    flex-basis: calc((100%-32px) / 2);
+    flex-basis: calc((100% - 32px) / 2);
   }
 }
 
