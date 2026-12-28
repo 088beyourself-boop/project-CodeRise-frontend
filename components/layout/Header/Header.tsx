@@ -13,6 +13,7 @@ import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
 import { logoutRequest } from '@/lib/api/auth';
 import { useAuthStore } from '@/lib/store/authStore';
 import { isAxiosError } from 'axios';
+import { showSuccessToast } from '@/lib/utils/toast';
 
 const navigation = [
   { href: '/', label: 'Головна' },
@@ -97,6 +98,7 @@ export function Header() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const user = useAuthStore((state) => state.user);
+  const isAuthInitialized = useAuthStore((state) => state.isAuthInitialized);
   const clearIsAuthenticated = useAuthStore(
     (state) => state.clearIsAuthenticated,
   );
@@ -114,6 +116,7 @@ export function Header() {
       queryClient.clear();
       clearIsAuthenticated();
       router.push('/auth/login');
+      showSuccessToast('Ви вийшли з акаунта');
     },
     onError: (error) => {
       const status = isAxiosError(error) ? error.response?.status : undefined;
@@ -151,9 +154,11 @@ export function Header() {
         <Logo />
 
         <div className={styles.btnsTablet}>
-          <Link href="/new-article" className={styles.createHistoryBtn}>
-            Опублікувати історію
-          </Link>
+          {user && (
+            <Link href="/new-article" className={styles.createHistoryBtn}>
+              Опублікувати статтю
+            </Link>
+          )}
 
           <button
             type="button"
@@ -202,7 +207,7 @@ export function Header() {
                 onLogout={handleLogout}
               />
             </div>
-          ) : (
+          ) : isAuthInitialized ? (
             <div className={styles.btnsLaptop}>
               <Link href="/auth/login" className={styles.logInBtn}>
                 Вхід
@@ -211,7 +216,7 @@ export function Header() {
                 Реєстрація
               </Link>
             </div>
-          )}
+          ) : null}
         </div>
 
         <div
@@ -277,7 +282,7 @@ export function Header() {
                 onLogout={handleLogout}
               />
             </div>
-          ) : (
+          ) : isAuthInitialized ? (
             <div className={styles.mobileActions}>
               <Link
                 href="/auth/login"
@@ -294,7 +299,7 @@ export function Header() {
                 Реєстрація
               </Link>
             </div>
-          )}
+          ) : null}
         </div>
       </Container>
       {isLogoutOpen && (
