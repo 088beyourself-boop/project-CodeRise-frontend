@@ -2,7 +2,7 @@
   padding-block: 112px;
 }
 
-.heroWrapper {
+.container {
   display: flex;
   gap: 32px;
   align-items: center;
@@ -10,7 +10,7 @@
   flex-direction: column;
 }
 
-.heroTextWrapper {
+.textWrapper {
   width: 100%;
 }
 
@@ -62,7 +62,7 @@
   background-color: #b84cff;
 }
 
-.heroImgWrapper {
+.imgWrapper {
   position: relative;
   width: 100%;
   height: 335px;
@@ -74,11 +74,11 @@
 }
 
 @media (min-width: 768px) {
-  .heroWrapper {
+  .container {
     flex-direction: row;
   }
 
-  .heroTextWrapper {
+  .textWrapper {
     flex-basis: calc((100% - 32px) / 2);
   }
 
@@ -90,7 +90,7 @@
     width: 120px;
   }
 
-  .heroImgWrapper {
+  .imgWrapper {
     height: 336px;
     flex-basis: calc((100% - 32px) / 2);
   }
@@ -109,7 +109,7 @@
     width: 132px;
   }
 
-  .heroImgWrapper {
+  .imgWrapper {
     height: 640px;
   }
 }
