@@ -4,11 +4,12 @@ import { Join } from './sections/Join/Join';
 import { OurAuthors } from './sections/OurAuthors/OurAuthors';
 import { Popular } from './sections/Popular/Popular';
 import styles from './HomePage.module.css';
+import Hero from './sections/Hero/Hero';
 
 export function HomePage() {
   return (
     <div className={styles.home}>
-      {/* TODO: Integrate Hero */}
+      <Hero />
       {/* TODO: Integrate About */}
       <Popular />
       <OurAuthors />
