@@ -1,5 +1,5 @@
 .section {
-  padding-bottom: var(--section-padding-large);
+  padding-block: var(--section-padding-large);
 }
 
 .container {
