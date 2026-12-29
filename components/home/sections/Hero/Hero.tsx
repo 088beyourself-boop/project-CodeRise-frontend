@@ -6,8 +6,8 @@ import Image from 'next/image';
 const Hero = () => {
   return (
     <section className={styles.section} aria-labelledby="hero-title">
-      <Container className={styles.heroWrapper}>
-        <div className={styles.heroTextWrapper}>
+      <Container className={styles.container}>
+        <div className={styles.textWrapper}>
           <h1 className={styles.mainTitle} id="hero-title">
             Маленькі кроки — великі зміни
           </h1>
@@ -20,7 +20,7 @@ const Hero = () => {
             Доєднатися
           </a>
         </div>
-        <div className={styles.heroImgWrapper}>
+        <div className={styles.imgWrapper}>
           <Image
             className={styles.image}
             src="/images/hero.webp"
