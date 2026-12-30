@@ -106,8 +106,7 @@
   }
 
   .button {
-    width: auto;
-    min-width: 180px;
+    width: 180px;
   }
 }
 
@@ -135,7 +134,7 @@
 
   .button {
     font-size: 18px;
-    min-width: 199px;
+    width: 199px;
   }
 
   .overlay {

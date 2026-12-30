@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 162px;
+  width: 162px;
   height: 48px;
   padding: 6px 12px;
   border: 1px solid #9a00ff;
@@ -103,7 +103,7 @@
   }
 
   .button {
-    min-width: 179px;
+    width: 179px;
     font-size: 18px;
   }
 }
