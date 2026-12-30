@@ -51,29 +51,44 @@
 
 .button {
   display: inline-flex;
-  width: 100%;
-  min-height: 50px;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
   margin-top: 32px;
-  padding: 12px;
-  border-radius: var(--radius-small);
-  color: var(--color-white);
-  background: var(--color-electric-violet);
-  font-size: 16px;
+  padding: 6px 12px;
+  border: 1px solid #9a00ff;
+  border-radius: 8px;
+  background-color: #9a00ff;
+  white-space: nowrap;
+
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
+  font-size: 16px;
   line-height: 1.5;
   text-align: center;
-  transition: background-color 160ms ease;
+  color: #fff;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
 }
 
-.button:hover {
-  background: var(--color-electric-violet-darker);
+.button:hover,
+.button:focus {
+  background-color: #f1deff;
+  color: #000;
 }
 
 .button:focus-visible {
   outline: 2px solid var(--color-white);
   outline-offset: 3px;
+}
+
+.button:active {
+  background-color: #b84cff;
+  color: #000;
 }
 
 @media (min-width: 768px) {
@@ -92,6 +107,7 @@
 
   .button {
     width: auto;
+    min-width: 180px;
   }
 }
 
@@ -119,6 +135,7 @@
 
   .button {
     font-size: 18px;
+    min-width: 199px;
   }
 
   .overlay {

@@ -50,6 +50,10 @@
   font-size: 16px;
   line-height: 1.5;
   color: #fff;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
 }
 
 .link:hover,
@@ -107,6 +111,7 @@
 
   .link {
     width: 132px;
+    font-size: 18px;
   }
 
   .imgWrapper {
