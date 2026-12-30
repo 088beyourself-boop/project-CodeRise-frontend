@@ -72,7 +72,6 @@
 @media (min-width: 768px) {
   .container {
     flex-direction: row;
-    align-items: flex-start;
   }
 
   .textWrapper {
@@ -93,11 +92,12 @@
 
 @media (min-width: 1440px) {
   .container {
-    gap: 80px;
+    gap: 32px;
   }
 
   .text {
     font-size: var(--font-size-text-medium);
+    margin-bottom: 32px;
   }
 
   .link {
