@@ -83,14 +83,32 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-small);
   background-color: rgb(0 0 0 / 5%);
+  color: var(--color-neutral-darkest);
   font-size: var(--font-size-text-regular);
   font-weight: 500;
   line-height: 1.5;
-  transition: background-color 160ms ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.cardLink:hover {
-  background-color: rgb(0 0 0 / 10%);
+.cardLink:hover,
+.cardLink:focus-visible {
+  border-color: transparent;
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--color-electric-violet);
+  outline-offset: 3px;
+}
+
+.cardLink:active {
+  border-color: transparent;
+  background-color: var(--color-electric-violet-darker);
+  color: var(--color-white);
 }
 
 .cardActions {
