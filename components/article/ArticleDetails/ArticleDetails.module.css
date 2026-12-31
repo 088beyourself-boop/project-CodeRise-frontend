@@ -1,8 +1,11 @@
+.page {
+  background-color: var(--color-surface);
+}
+
 .wrapper {
   max-width: calc(var(--container-max-width) + var(--page-padding) * 2);
   margin: 0 auto;
-  padding: var(--section-padding-small) var(--page-padding)
-    var(--section-padding-medium);
+  padding: var(--section-padding-small) var(--page-padding) 0;
 }
 
 .article {
@@ -127,11 +130,19 @@
 }
 
 .recommendedSection {
-  margin-top: var(--section-padding-medium);
+  padding: 64px var(--page-padding);
+}
+
+.recommendedContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1280px;
+  margin-inline: auto;
 }
 
 .sectionTitle {
-  margin-bottom: 24px;
   font-size: var(--font-size-heading-2);
   line-height: 1.2;
   color: var(--color-neutral-darkest);
@@ -139,73 +150,9 @@
 
 .cardsGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border-radius: var(--radius-medium);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-}
-
-.cardImage {
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  height: 180px;
-  border-radius: var(--radius-small);
-  object-fit: cover;
-}
-
-.cardCategory {
-  font-size: var(--font-size-text-small);
-  color: var(--color-electric-violet-darker);
-  font-weight: 500;
-}
-
-.cardTitle {
-  font-size: var(--font-size-heading-6);
-  line-height: 1.35;
-}
-
-.cardLink {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.cardLink:hover {
-  color: var(--color-electric-violet);
-}
-
-.cardFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.cardMetaLine {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.separator {
-  flex: none;
-  width: 9px;
-  font-size: var(--font-size-text-medium);
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.rate {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
+  gap: 24px;
 }
 
 .cardBookmarkBtn {
@@ -230,6 +177,18 @@
 
 /* Tablet: з 768px */
 @media (min-width: 768px) {
+  .wrapper {
+    padding-top: 0;
+  }
+
+  .article {
+    gap: 0;
+  }
+
+  .bodyGrid {
+    padding-block: var(--section-padding-small);
+  }
+
   .saveCard {
     align-self: flex-start;
     max-width: 418px;
@@ -237,14 +196,13 @@
   }
 
   .hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: var(--section-padding-small) var(--page-padding);
     gap: 24px;
   }
 
   .cardsGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -256,28 +214,30 @@
 
 /* Desktop: з 1440px */
 @media (min-width: 1440px) {
-  .separator {
-    width: 12px;
-  }
-
-  .wrapper {
-    padding-top: var(--section-padding-small);
-    padding-bottom: var(--section-padding-large);
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 32px;
   }
 
   .bodyGrid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 418px;
     align-items: start;
-    gap: 48px;
+    gap: 24px;
   }
 
   .recommendedSection {
-    margin-top: var(--section-padding-medium);
+    padding-block: 72px;
+  }
+
+  .recommendedContainer {
+    max-width: var(--container-max-width);
   }
 
   .cardsGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
   }
 }

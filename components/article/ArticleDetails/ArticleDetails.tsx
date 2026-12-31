@@ -5,6 +5,7 @@ import Image from 'next/image';
 import styles from './ArticleDetails.module.css';
 import { SaveArticleButton } from './SaveArticleButton';
 import { GuestSaveModal } from './GuestSaveModal';
+import { ArticlesCard } from '@/components/common/ArticlesCard/ArticlesCard';
 
 export interface ArticleItem {
   id: string;
@@ -54,7 +55,7 @@ export function ArticleDetails({
   };
 
   return (
-    <>
+    <div className={styles.page}>
       <section className={styles.wrapper} aria-labelledby="article-heading">
         <article className={styles.article}>
           <div className={styles.hero}>
@@ -103,83 +104,40 @@ export function ArticleDetails({
             </aside>
           </div>
         </article>
+      </section>
 
-        <section
-          className={styles.recommendedSection}
-          aria-labelledby="popular-stories-heading"
-        >
+      <section
+        className={styles.recommendedSection}
+        aria-labelledby="popular-stories-heading"
+      >
+        <div className={styles.recommendedContainer}>
           <h2 id="popular-stories-heading" className={styles.sectionTitle}>
             Популярні історії
           </h2>
           {recommendedError && <p role="alert">{recommendedError}</p>}
           <div className={styles.cardsGrid}>
-            {recommendedArticles.map((story) => {
-              const initialSaved = savedSet.has(story.id);
-
-              return (
-                <article key={story.id} className={styles.card}>
-                  <Image
-                    src={story.image || FALLBACK_IMAGE}
-                    alt={story.title}
-                    width={400}
-                    height={260}
-                    className={styles.cardImage}
-                  />
-                  {story.category && (
-                    <span className={styles.cardCategory}>
-                      {story.category}
-                    </span>
-                  )}
-                  <h3 className={styles.cardTitle}>
-                    <a
-                      href={`/articles/${story.id}`}
-                      className={styles.cardLink}
-                    >
-                      {story.title}
-                    </a>
-                  </h3>
-                  <div className={styles.cardFooter}>
-                    <p className={styles.cardMetaLine}>
-                      <time>{story.publishedAt}</time>
-                      {story.stats !== undefined && (
-                        <>
-                          <span className={styles.separator} aria-hidden="true">
-                            •
-                          </span>
-                          <span className={styles.rate}>
-                            {story.stats}
-                            <Image
-                              src="/icons/bookmark.svg"
-                              alt=""
-                              width={16}
-                              height={16}
-                            />
-                          </span>
-                        </>
-                      )}
-                    </p>
-                    <SaveArticleButton
-                      key={`${story.id}-${initialSaved}`}
-                      articleId={story.id}
-                      iconOnly
-                      initialSaved={initialSaved}
-                      isAuthenticated={isAuthenticated}
-                      disabled={isSaveDisabled}
-                      onGuestClick={handleGuestClick}
-                      onSavedChange={onSavedChange}
-                    />
-                  </div>
-                </article>
-              );
-            })}
+            {recommendedArticles.map((story) => (
+              <ArticlesCard
+                key={story.id}
+                article={{
+                  _id: story.id,
+                  title: story.title,
+                  img: story.image || FALLBACK_IMAGE,
+                  date: story.publishedAt,
+                  rate: Number(story.stats) || 0,
+                  category: story.category ? { name: story.category } : null,
+                  ownerId: { name: story.author },
+                }}
+              />
+            ))}
           </div>
-        </section>
+        </div>
       </section>
 
       <GuestSaveModal
         isOpen={isGuestModalOpen}
         onClose={handleCloseGuestModal}
       />
-    </>
+    </div>
   );
 }
