@@ -11,7 +11,15 @@ import { syncSavedArticle } from '@/lib/api/savedArticles';
 import type { Article } from '@/types';
 import styles from './ArticlesCard.module.css';
 
-export function ArticlesCard({ article }: { article: Article }) {
+type ArticleCardData = Pick<
+  Article,
+  '_id' | 'title' | 'img' | 'date' | 'rate'
+> & {
+  category: { name: string } | null;
+  ownerId: { name: string } | null;
+};
+
+export function ArticlesCard({ article }: { article: ArticleCardData }) {
   const [showModal, setShowModal] = useState(false);
   const client = useQueryClient();
   const user = useAuthStore((state) => state.user);
