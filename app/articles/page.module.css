@@ -1,5 +1,7 @@
 .section {
+  flex: 1;
   padding-block: 48px;
+  background-color: var(--color-surface);
 }
 
 .title {
