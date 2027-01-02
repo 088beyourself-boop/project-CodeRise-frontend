@@ -1,22 +1,34 @@
 .wrapper {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  text-align: center;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  max-width: 533px;
+  padding: 40px 20px;
+  border-radius: 24px;
+  background-color: var(--color-electric-violet-lighter);
 }
 
 .text {
-  font-size: var(--font-size-text-regular);
-  line-height: 1.5;
+  width: 100%;
+  max-width: 363px;
+  min-height: calc(var(--font-size-heading-6) * 1.4 * 2);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-heading-6);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 .button {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-height: 48px;
   padding: 6px 12px;
+  border: 1px solid var(--color-electric-violet);
   border-radius: var(--radius-small);
   background-color: var(--color-electric-violet);
   color: var(--color-white);
@@ -26,13 +38,12 @@
   transition:
     background-color 250ms ease,
     color 250ms ease,
-    box-shadow 250ms ease;
+    border-color 250ms ease;
 }
 
 .button:hover,
 .button:focus-visible {
   background-color: var(--color-electric-violet-lighter);
-  box-shadow: inset 0 0 0 1px var(--color-electric-violet);
   color: var(--color-neutral-darkest);
 }
 
@@ -43,4 +54,14 @@
 
 .button:active {
   background-color: var(--color-electric-violet-light);
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    padding-inline: 32px;
+  }
+
+  .button {
+    width: auto;
+  }
 }
