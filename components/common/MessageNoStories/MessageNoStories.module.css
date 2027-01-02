@@ -1,0 +1,46 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.text {
+  font-size: var(--font-size-text-regular);
+  line-height: 1.5;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: var(--radius-small);
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+  font-size: var(--font-size-text-regular);
+  font-weight: 500;
+  line-height: 1.5;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-electric-violet-lighter);
+  box-shadow: inset 0 0 0 1px var(--color-electric-violet);
+  color: var(--color-neutral-darkest);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-electric-violet);
+  outline-offset: 3px;
+}
+
+.button:active {
+  background-color: var(--color-electric-violet-light);
+}

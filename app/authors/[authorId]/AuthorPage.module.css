@@ -1,0 +1,14 @@
+.page {
+  padding-block: var(--section-padding-small) 64px;
+  background-color: var(--color-surface);
+}
+
+@media (min-width: 1440px) {
+  .page {
+    padding-bottom: 72px;
+  }
+}
+
+:global(.site-main):has(.page) {
+  background-color: var(--color-surface);
+}
