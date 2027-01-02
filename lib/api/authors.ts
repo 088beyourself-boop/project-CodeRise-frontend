@@ -1,4 +1,8 @@
-import type { AuthorsParams, AuthorsResponse } from '@/types';
+import type {
+  AuthorsParams,
+  AuthorsResponse,
+  AuthorProfileResponse,
+} from '@/types';
 import { clientApi } from './clientApi';
 
 export async function getAuthors(
@@ -10,6 +14,19 @@ export async function getAuthors(
     params,
     signal,
   });
+
+  return data;
+}
+
+export async function getAuthorProfile(
+  userId: string,
+  params: AuthorsParams = {},
+  signal?: AbortSignal,
+): Promise<AuthorProfileResponse> {
+  const { data } = await clientApi.get<AuthorProfileResponse>(
+    `/users/${encodeURIComponent(userId)}`,
+    { baseURL: '/api', params, signal },
+  );
 
   return data;
 }
